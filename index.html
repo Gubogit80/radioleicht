@@ -284,12 +284,10 @@ const STATIONS = [{"id":"apple-music-1","name":"Apple Music 1","tuneinId":"s3457
 
     const tp = document.getElementById('tunein-player');
     if (s && s.tuneinId) {
-      if (tp) {
-        tp.style.display = 'block';
-        tp.innerHTML = '<iframe src="https://tunein.com/embed/player/' + s.tuneinId + '/?autoplay=true&background=dark" style="width:100%;height:380px;border:none;" allow="autoplay; encrypted-media"></iframe>';
-      }
+      // Open official TuneIn page – works reliably on tablets
+      window.open('https://tunein.com/radio/s' + s.tuneinId.replace(/^s/, '') + '/', '_blank');
       try { audio.pause(); } catch(e){}
-      setStatus('', 'ok', 'TuneIn Player');
+      setStatus('', 'ok', 'Öffnet TuneIn …');
       updateNow(); render();
       return;
     }
