@@ -281,6 +281,20 @@ const STATIONS = [{"id":"apple-music-1","name":"Apple Music 1","tuneinId":"s3457
     current = s; urlIdx = 0; retriesSameUrl = 0; wantPlay = true;
     recent = [s.id].concat(recent.filter(x => x !== s.id)).slice(0, 15);
     LS.set('recent', recent); LS.set('last', s.id);
+
+    const tp = document.getElementById('tunein-player');
+    if (s && s.tuneinId) {
+      if (tp) {
+        tp.style.display = 'block';
+        tp.innerHTML = '<iframe src="https://tunein.com/embed/player/' + s.tuneinId + '/?autoplay=true&background=dark" style="width:100%;height:380px;border:none;" allow="autoplay; encrypted-media"></iframe>';
+      }
+      try { audio.pause(); } catch(e){}
+      setStatus('', 'ok', 'TuneIn Player');
+      updateNow(); render();
+      return;
+    }
+    if (tp) { tp.style.display = 'none'; tp.innerHTML = ''; }
+
     updateNow(); setMediaSession(); loadUrl(); render();
   }
   function resume(){
